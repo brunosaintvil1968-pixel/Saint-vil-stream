@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaintVil Stream</title><style>
+body{margin:0;background:#0b0b10;color:#fff;font-family:system-ui,Arial}header{padding:18px 5%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#000c,transparent);position:fixed;width:90%;z-index:2}
+.logo{color:#e50914;font-weight:900;font-size:28px;letter-spacing:1px}.hero{min-height:62vh;display:flex;align-items:end;padding:90px 5% 40px;background:linear-gradient(90deg,#000d,#0003),radial-gradient(circle at 75% 30%,#7a1020,#141422 60%)}
+.hero h1{font-size:clamp(38px,7vw,76px);margin:0}.hero p{max-width:560px;color:#ddd}button{background:#fff;border:0;padding:12px 22px;border-radius:6px;font-weight:800;cursor:pointer}.ghost{background:#ffffff33;color:#fff}
+section{padding:10px 5%}.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px}.card{min-width:150px;height:220px;border-radius:10px;padding:14px;display:flex;align-items:end;font-weight:800;background:linear-gradient(160deg,#333,#111);cursor:pointer}.card:hover{transform:scale(1.04)}
+input{background:#222;border:1px solid #555;color:#fff;padding:10px;border-radius:6px}dialog{background:#181820;color:#fff;border:0;border-radius:14px;max-width:520px;width:90%}video{width:100%;border-radius:10px;background:#000}
+</style></head><body>
+<header><div class="logo">SAINTVIL STREAM</div><input id="q" placeholder="Search titles..." oninput="render()"></header>
+<div class="hero"><div><h1>Pursuit of Jade</h1><p>Your personal streaming hub — movies, TV shows, anime, C-drama and K-drama. Phase 1 live from GitHub.</p>
+<button onclick="openTitle('Pursuit of Jade')">▶ Play preview</button> <button class="ghost" onclick="alert('Added to My List')">+ My List</button></div></div>
+<main id="app"></main>
+<dialog id="dlg"><h2 id="dt"></h2><video controls src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<p>Preview clip placeholder — Phase 2 swaps in your own uploaded files + subtitles.</p>
+<button onclick="dlg.close()">Close</button> <a href="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" download><button class="ghost">⬇ Download</button></a></dialog>
+<script>
+const catalog={"C-Drama":["Pursuit of Jade","Against the Current","The Early Spring","Hidden Love","Who Rules the World"],"K-Drama":["Forecasting Love and Weather","Pinocchio","Crash Landing on You","My Liberation Notes"],"Anime":["Sword Art Online","Solo Leveling","Blue Eye Samurai","Frieren"],"Movies":["Dune: Part Two","John Wick 4","Spider-Verse"],"TV Shows":["Breaking Bad","The Last of Us","Shogun"]};
+const colors=["#7a1020","#123a6d","#14532d","#5b21b6","#92400e","#0f766e"];
+function render(){const q=document.getElementById('q').value.toLowerCase();let h='';let i=0;
+for(const[row,titles]of Object.entries(catalog)){const t=titles.filter(x=>x.toLowerCase().includes(q));if(!t.length)continue;
+h+=`<section><h2>${row}</h2><div class="row">`+t.map(x=>`<div class="card" style="background:linear-gradient(160deg,${colors[i++%6]},#111)" onclick="openTitle('${x.replace(/'/g,"\\'")}')">${x}</div>`).join('')+'</div></section>'}
+document.getElementById('app').innerHTML=h||'<section><p>No titles found.</p></section>'}
+function openTitle(t){document.getElementById('dt').textContent=t;document.getElementById('dlg').showModal()}
+render();
+</script></body></html>
