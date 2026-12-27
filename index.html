@@ -23,3 +23,26 @@ document.getElementById('app').innerHTML=h||'<section><p>No titles found.</p></s
 function openTitle(t){document.getElementById('dt').textContent=t;document.getElementById('dlg').showModal()}
 render();
 </script></body></html>
+<!-- Phase 2 admin injected -->
+<div id="admin" style="padding:20px 5%;background:#14141c">
+<h2>➕ Add to Library (Phase 2)</h2>
+<p style="color:#bbb">Add your own video link or pick a file from your device. Links save in this browser; files play instantly.</p>
+<input id="t" placeholder="Title"> <select id="r"><option>Movies</option><option>TV Shows</option><option>Anime</option><option>C-Drama</option><option>K-Drama</option></select>
+<input id="u" placeholder="Video URL (mp4)" style="width:min(420px,90%)">
+<button onclick="addLink()">Add link</button>
+<p><label>Or pick video file: <input type="file" id="f" accept="video/*"></label>
+<label>Subtitle .srt/.vtt: <input type="file" id="s" accept=".srt,.vtt"></label>
+<button onclick="addFile()">Play my file</button></p>
+<div id="mine"></div></div>
+<script>
+let mine=JSON.parse(localStorage.getItem('sv-mine')||'[]');
+function showMine(){document.getElementById('mine').innerHTML=mine.map((m,i)=>`<p>🎬 <b>${m.title}</b> (${m.row}) <button onclick="playMine(${i})">Play</button> <a href="${m.url}" download><button class="ghost">⬇ Download</button></a> <button class="ghost" onclick="delMine(${i})">Remove</button></p>`).join('')||'<p style="color:#888">No uploads yet.</p>'}
+function addLink(){const title=t.value.trim(),url=u.value.trim();if(!title||!url)return alert('Title + URL needed');mine.push({title,row:r.value,url});localStorage.setItem('sv-mine',JSON.stringify(mine));showMine();alert('Added: '+title)}
+function delMine(i){mine.splice(i,1);localStorage.setItem('sv-mine',JSON.stringify(mine));showMine()}
+function playMine(i){dt.textContent=mine[i].title;const v=document.querySelector('#dlg video');v.src=mine[i].url;dlg.showModal();v.play()}
+function addFile(){const file=f.files[0];if(!file)return alert('Pick a video file first');const v=document.querySelector('#dlg video');v.src=URL.createObjectURL(file);dt.textContent=t.value||file.name;
+const sub=s.files[0];v.querySelectorAll('track').forEach(x=>x.remove());
+if(sub){const tr=document.createElement('track');tr.kind='subtitles';tr.label='Subtitles';tr.default=true;tr.src=URL.createObjectURL(sub);v.appendChild(tr)}
+dlg.showModal();v.play()}
+showMine();
+</script>
